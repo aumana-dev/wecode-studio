@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "scroll-storytelling": {
+      "commit": "334c3217cc64a8b02a6f44405ec9b4868099c5c0",
+      "computedHash": "b7f62ad605f0f29e2dc014440ffb5920c37ba78b2781df6a086a5923df37fc62",
+      "skillPath": "skills/web-design/scroll-storytelling/SKILL.md",
+      "source": "Michailbul/laniameda-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

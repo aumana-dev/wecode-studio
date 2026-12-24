@@ -48,6 +48,64 @@ if (languageButton) {
   });
 }
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.toggle('has-motion', !reduceMotion.matches);
+
+/* Scroll-driven hero and cinematic section reveals */
+const hero = document.getElementById('hero');
+let scrollFrame = 0;
+
+function updateScrollStory() {
+  scrollFrame = 0;
+  if (!hero || reduceMotion.matches) return;
+
+  const heroHeight = hero.offsetHeight;
+  const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroHeight * 0.72)));
+  hero.style.setProperty('--hero-copy-y', `${progress * -56}px`);
+  hero.style.setProperty('--hero-copy-opacity', `${1 - progress * 0.72}`);
+  hero.style.setProperty('--hero-board-y', `${progress * -110}px`);
+  hero.style.setProperty('--hero-board-scale', `${1 - progress * 0.045}`);
+}
+
+function requestScrollStoryUpdate() {
+  if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollStory);
+}
+
+window.addEventListener('scroll', requestScrollStoryUpdate, { passive: true });
+window.addEventListener('resize', requestScrollStoryUpdate, { passive: true });
+reduceMotion.addEventListener('change', (event) => {
+  document.documentElement.classList.toggle('has-motion', !event.matches);
+  if (event.matches && hero) {
+    hero.style.removeProperty('--hero-copy-y');
+    hero.style.removeProperty('--hero-copy-opacity');
+    hero.style.removeProperty('--hero-board-y');
+    hero.style.removeProperty('--hero-board-scale');
+  } else {
+    requestScrollStoryUpdate();
+  }
+});
+requestScrollStoryUpdate();
+
+const scrollRevealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      scrollRevealObserver.unobserve(entry.target);
+    }
+  });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+const revealTargets = document.querySelectorAll(
+  'section:not(#hero) > .stag, section:not(#hero) > .sh, section:not(#hero) > .ssub, ' +
+  '.sg > *, .og > *, .pg > *, .steps > *, .ref-tiers > *, #cta > :not(.ctaform), .ctaform'
+);
+
+revealTargets.forEach((element, index) => {
+  element.classList.add('scroll-reveal');
+  element.style.setProperty('--reveal-delay', `${Math.min(index % 3, 2) * 90}ms`);
+  scrollRevealObserver.observe(element);
+});
+
 /* Scroll-reveal observer */
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {

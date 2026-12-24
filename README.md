@@ -10,10 +10,10 @@ HTML/CSS/JS estático — deploy directo en Cloudflare Pages.
 | Capa | Detalle |
 |------|---------|
 | Markup | HTML5 semántico |
-| Estilos | CSS custom properties, dark theme |
+| Estilos | CSS custom properties, sistema visual violeta |
 | JS | Vanilla ES6 — language toggle, scroll-reveal, Formspree |
 | Hosting | Cloudflare Pages (auto-deploy desde `main`) |
-| Fuentes | Syne + DM Sans (Google Fonts) |
+| Fuentes | Space Grotesk + Manrope (Google Fonts) |
 | Formulario | [Formspree](https://formspree.io) |
 
 ## Estructura del proyecto
@@ -60,6 +60,28 @@ weCode-studio/
 ├── _redirects                     # Cloudflare: domain + legacy redirects
 └── README.md
 ```
+
+## Skills de desarrollo
+
+Las capacidades especializadas se guardan en `.agents/skills` y se instalan con
+la CLI de Skills:
+
+```bash
+npx skills find "frontend design"
+npx skills add anthropics/skills --skill frontend-design
+```
+
+Skill activa en este repositorio:
+
+- `frontend-design` de Anthropic: dirección visual, tipografía, jerarquía y
+  revisión del diseño antes de implementar cambios.
+- `scroll-storytelling`: movimiento ligado al scroll, jerarquía de revelados y
+  transiciones progresivas sin bloqueos largos de navegación.
+
+Para cada nueva petición de diseño, buscar primero una skill especializada,
+revisar su fuente y resultados de auditoría, y después aplicarla al cambio.
+La auditoría se mantiene obligatoria: no se omiten bloqueos críticos sin una
+revisión explícita.
 
 ## Deploy en Cloudflare Pages
 
